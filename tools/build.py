@@ -338,8 +338,9 @@ def work_page(w, nxt):
         "genre": scope, "keywords": [k.strip() for k in scope.split("·") if k.strip()] + [CATS.get(w.get("category"), "")],
         "image": work_images(w),
         "creator": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}, "isPartOf": {"@id": SITE_ID},
-        "sponsor": {"@type": "Organization", "name": cname},
     }
+    if cname:
+        creative["sponsor"] = {"@type": "Organization", "name": cname}
     if loc:
         creative["locationCreated"] = {"@type": "Place", "name": loc}
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
@@ -534,7 +535,7 @@ def llms(works):
         "",
     ]
     for w in works:
-        bits = [w.get("summary") or "", f"고객: {client_name(w)}"]
+        bits = [w.get("summary") or "", f"고객: {client_name(w)}" if client_name(w) else ""]
         if w.get("location"):
             bits.append(f"지역: {w['location']}")
         if w.get("type"):
