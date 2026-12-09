@@ -1218,7 +1218,8 @@
       "images/works/musimusi-food/musimusi-symbol-parts.jpg",
       "images/works/musimusi-food/musimusi-hands.jpg",
       "images/works/musimusi-food/musimusi-logo.jpg"
-    ]
+    ],
+    "card_ratio": "16/10"
   },
   {
     "title": "GTS 광주광역시교통약자이동지원센터",
@@ -1311,7 +1312,8 @@
       "images/works/miss-krispy/miss-krispy-v2-chicken.jpg",
       "images/works/miss-krispy/miss-krispy-v2-package.jpg",
       "images/works/miss-krispy/miss-krispy-v2-end.jpg"
-    ]
+    ],
+    "card_ratio": "16/10"
   },
   {
     "title": "서강기업",

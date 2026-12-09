@@ -315,9 +315,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .home{padding:0 0 clamp(72px,9vw,140px)}
 .home>.wrap:last-child{margin-top:clamp(56px,7vw,112px)}
 .marq--top{margin-top:72px}
-.grid--home{grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,96px) clamp(20px,2.4vw,40px)}
-.grid--home .card,.grid--home .card--w{grid-column:auto;display:block}
-.grid--home .card__img,.grid--home .card--w .card__img{aspect-ratio:16/9;height:auto;min-height:0;border-radius:0}
+/* 메인 아카이브: 높이가 다른 카드가 엇갈려 쌓이는 masonry. js/main.js가 카드마다 줄 수(grid-row span)를 잰다. */
+.grid--home{--col:clamp(20px,2.4vw,40px);grid-template-columns:repeat(3,1fr);grid-auto-rows:4px;gap:0 var(--col);align-items:start}
+.grid--home .card,.grid--home .card--w{grid-column:auto;display:block;padding-bottom:clamp(36px,4.4vw,64px)}
+.grid--home .card__img,.grid--home .card--w .card__img{aspect-ratio:var(--r,4/3);height:auto;min-height:0;border-radius:0;background:var(--bg,var(--black))}
+.grid--home .card.is-pad .card__img img{object-fit:contain}
 .grid--home .card__meta{padding:12px 0 0}
 .grid--home .card__t{font-size:15px;font-weight:600;letter-spacing:-.01em}
 .grid--home .card__c{font-size:12px}
@@ -326,6 +328,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ftm__links{display:flex;gap:24px}
 .ftm a:hover{color:var(--black)}
 @media (max-width:760px){
-  .grid--home{grid-template-columns:1fr;gap:40px}
+  .grid--home{grid-template-columns:1fr 1fr;--col:12px}
+  .grid--home .card,.grid--home .card--w{padding-bottom:28px}
+  .grid--home .card__meta{display:block;padding-top:8px}
+  .grid--home .card__t{font-size:13px}
+  .grid--home .card__c{display:block;margin-top:2px;font-size:10px}
   .ftm__in{flex-direction:column;gap:8px}
 }
+@media (min-width:761px) and (max-width:1100px){.grid--home{grid-template-columns:1fr 1fr}}

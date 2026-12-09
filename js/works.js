@@ -14,7 +14,8 @@
   fetch('/data/works.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(data){
     var works=(Array.isArray(data)?data:(data.works||[])).filter(function(w){return w.published!==false});
     works.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
-    if(document.getElementById('grid')) renderGrid(works);
+    var gr=document.getElementById('grid');
+    if(gr&&!gr.querySelector('.card')) renderGrid(works); // 빌드가 이미 그린 메인은 그대로 둔다
     if(wd&&!wd.dataset.static) renderDetail(works);
   }).catch(function(){
     var g=document.getElementById('grid');if(g)g.innerHTML='<p class="works__empty mono">작업을 불러오지 못했습니다</p>';
@@ -47,8 +48,8 @@
       if(limit) list=list.slice(0,limit);
       var wides=wideFlags(list.length);
       grid.innerHTML=list.length?list.map(function(w,i){
-        var wide=wides[i];
-        return '<a href="/work/'+encodeURIComponent(w.slug)+'/" class="card'+(wide?' card--w':'')+' is-in">'+
+        var RH=['3/4','1/1','4/3','4/5','16/10','1/1','3/4','5/4','4/5'],wide=wides[i];
+        return '<a href="/work/'+encodeURIComponent(w.slug)+'/" class="card'+(wide&&!grid.classList.contains('grid--home')?' card--w':'')+' is-in" style="--r:'+esc(w.card_ratio||RH[i%9])+'">'+
           '<div class="card__img">'+img(w.cover,w.title,i%3===0?'ph--o':'')+'</div>'+
           '<div class="card__meta"><h3 class="card__t">'+esc(w.title)+'</h3><span class="mono card__c">'+esc(w.type||CATS[w.category]||'')+'</span></div></a>';
       }).join(''):'<p class="works__empty mono">아직 등록된 작업이 없습니다</p>';

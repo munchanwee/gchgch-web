@@ -145,40 +145,23 @@ def load_works(draft=None):
 
 # ---------- 화면 조각: js/works.js 와 같은 마크업을 만든다 ----------
 
-def wide_flags(n):
-    rows, left, two = [], n, True
-    while left > 0:
-        k = min(2 if two else 3, left)
-        rows.append(k)
-        left -= k
-        two = not two
-    if len(rows) > 1 and rows[-1] == 1:
-        rows.pop()
-        if rows[-1] == 3:
-            rows[-1] = 2
-            rows.append(2)
-        else:
-            rows[-1] += 1
-    flags, side = [], 0
-    for k in rows:
-        for j in range(k):
-            flags.append(j == side if k == 2 else k == 1)
-        if k == 2:
-            side = 1 - side
-    return flags
-
-
 def card_img(src, alt, cls):
     if src:
         return f'<img src="/{esc(src.lstrip("/"))}" alt="{esc(alt)}" loading="lazy">'
     return f'<div class="ph {cls} mono">Image</div>'
 
 
+# 메인 아카이브: 핀터레스트처럼 높이가 다른 카드가 엇갈려 쌓인다(masonry).
+# 카드 비율은 아래 순서를 돌아가며 쓴다. 9칸이라 3열에서 같은 비율이 한 줄에 겹치지 않는다.
+RHYTHM = ["3/4", "1/1", "4/3", "4/5", "16/10", "1/1", "3/4", "5/4", "4/5"]
+
+
 def grid_html(works):
     out = []
-    for i, (w, wide) in enumerate(zip(works, wide_flags(len(works)))):
+    for i, w in enumerate(works):
+        r = w.get("card_ratio") or RHYTHM[i % len(RHYTHM)]
         out.append(
-            f'<a href="/work/{esc(w["slug"])}/" class="card{" card--w" if wide else ""} is-in">'
+            f'<a href="/work/{esc(w["slug"])}/" class="card is-in" style="--r:{esc(r)}">'
             f'<div class="card__img">{card_img(w.get("cover"), w["title"], "ph--o" if i % 3 == 0 else "")}</div>'
             f'<div class="card__meta"><h3 class="card__t">{esc(w["title"])}</h3>'
             f'<span class="mono card__c">{esc(w.get("type") or CATS.get(w.get("category"), ""))}</span></div></a>')
